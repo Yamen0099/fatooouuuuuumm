@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🎀 فطوم الحووب | جمال لا يوصف</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #ffe0ec, #ffc0d0);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .glass-card {
+      background: rgba(255, 245, 250, 0.92);
+      backdrop-filter: blur(16px);
+      border-radius: 60px;
+      border: 1px solid rgba(255, 160, 180, 0.7);
+      box-shadow: 0 25px 40px rgba(255, 80, 120, 0.2);
+    }
+    .main-container { max-width: 680px; width: 100%; margin: auto; }
+    .step-card { padding: 2rem 1.8rem; }
+    .hidden-step { display: none; }
+    .btn-pink {
+      background: linear-gradient(115deg, #ff9bb3, #ff708f);
+      border: none; color: white; font-weight: 800;
+      padding: 12px 32px; border-radius: 50px; font-size: 1.2rem;
+      box-shadow: 0 8px 18px #ff99aa88;
+      transition: 0.2s;
+    }
+    .btn-pink:hover { transform: scale(1.02); }
+    .input-rose {
+      background: #fff0f5; border: 1px solid #ffb7cb; border-radius: 70px;
+      padding: 14px 22px; text-align: center; color: #a13353;
+    }
+    .password-hint {
+      background: #ffe6ef; border-right: 5px solid #ff7a9e;
+      padding: 12px 20px; border-radius: 40px; color: #b34164; font-weight: 600;
+    }
+    .envelope-icon { font-size: 5rem; color: #ff88aa; }
+    .message-box {
+      background: #fff5f9; border-radius: 48px; padding: 1.8rem;
+      border: 1px solid #ffb7cb; margin-top: 2rem;
+    }
+    .final-message-text {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: 1.22rem; line-height: 1.9; color: #5f2e42;
+      text-align: center; white-space: pre-wrap;
+    }
+    .lang-toggle {
+      position: fixed; top: 20px; left: 20px; z-index: 1100;
+      display: flex; gap: 12px;
+    }
+    .lang-badge {
+      background: #ffd9e4e6; backdrop-filter: blur(8px);
+      border-radius: 50px; padding: 6px 20px; font-weight: bold;
+      cursor: pointer; border: 1px solid #ff94b2; color: #a13557;
+    }
+    .lang-badge.active { background: #ff84a6; color: white; }
+    .music-btn {
+      background: #ffbed2; border: none; border-radius: 60px;
+      padding: 10px 28px; font-weight: bold; color: #631f36;
+      font-size: 1.1rem;
+    }
+    audio { width: 100%; max-width: 260px; margin-top: 12px; border-radius: 40px; }
+    @media (max-width: 560px) {
+      .step-card { padding: 1.4rem; }
+      .final-message-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="lang-toggle" id="langToggle">
+  <div class="lang-badge active" data-lang="ar">🌸 عربي</div>
+  <div class="lang-badge" data-lang="tr">🌷 Türkçe</div>
+</div>
+<div class="main-container">
+  <!-- ترحيب -->
+  <div id="welcomeSection" class="step-card glass-card animate__animated animate__fadeInUp">
+    <div class="text-center">
+      <i class="fas fa-ribbon fa-3x" style="color:#ff88ae;"></i>
+      <h1 class="display-5 fw-bold mt-3" style="color:#aa3b5b;" id="welcomeText">اهلا وسهلا فطووووووووم الحوووووووب 🎀</h1>
+      <i class="fas fa-heart fa-2x mt-2" style="color:#ff7a9e;"></i>
+      <div class="mt-5"><button class="btn btn-pink btn-lg" id="goToPasswordBtn"><i class="fas fa-key me-2"></i><span id="nextBtnText">ادخل كلمة السر</span></button></div>
+    </div>
+  </div>
+  <!-- كلمة السر -->
+  <div id="passwordSection" class="step-card glass-card hidden-step">
+    <div class="text-center">
+      <i class="fas fa-lock fa-2x mb-3" style="color:#d45b7c;"></i>
+      <div class="password-hint mb-4" id="passwordHintText">فطوم الحووووب كلمه السر هيا ( الحوب ) هاي غششتك</div>
+      <input type="password" id="passwordInput" class="form-control input-rose w-100 mb-4" placeholder="••••••" autocomplete="off">
+      <div id="passwordError" class="text-danger mb-2" style="display:none; font-weight:600;"></div>
+      <button id="checkPasswordBtn" class="btn btn-pink px-5"><i class="fas fa-envelope-open-text me-2"></i><span id="unlockBtnText">افتح الظرف</span></button>
+    </div>
+  </div>
+  <!-- الظرف + الموسيقى المحلية + الرسالة -->
+  <div id="envelopeSection" class="step-card glass-card hidden-step">
+    <div class="text-center">
+      <div class="envelope-icon mb-2"><i class="fas fa-envelope-open-text"></i></div>
+      <h3 class="fw-bold" style="color:#b5466a;" id="envelopeTitle">📮 ظرف فطوم الحووب</h3>
+      
+      <!-- مشغل موسيقى محلي يعمل 100% -->
+      <div class="mt-4">
+        <button id="playMusicBtn" class="btn music-btn"><i class="fas fa-music me-2"></i><span id="playMusicText">تشغيل الأغنية</span></button>
+        <div id="audioContainer" style="margin-top: 15px;"></div>
+        <p class="mt-2 small" style="color:#bc6581;">جمالك جمال مش عادي - فاضل شاكر</p>
+      </div>
+
+      <div class="mt-4"><button id="acceptLetterBtn" class="btn btn-pink btn-lg px-5"><i class="fas fa-check-circle me-2"></i><span id="acceptBtnText">قبول الرسالة</span></button></div>
+      <div id="finalMessageContainer" class="message-box" style="display:none;"><div class="final-message-text" id="finalMessageText"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // البيانات النصية
+  const translations = {
+    ar: {
+      welcome: "اهلا وسهلا فطووووووووم الحوووووووب 🎀",
+      nextBtn: "ادخل كلمة السر",
+      passwordHint: "فطوم الحووووب كلمه السر هيا ( الحوب ) هاي غششتك",
+      unlockBtn: "افتح الظرف",
+      envelopeTitle: "📮 ظرف فطوم الحووب",
+      playMusic: "تشغيل الأغنية",
+      acceptBtn: "قبول الرسالة",
+      passwordError: "❌ كلمة السر غلط يا قمر ❌ جربي ( الحوب )",
+      finalMessage: `فطوووم الحوووب انتي مو بس بنت حلوه انتي شعور كامل يضيع الواحد فيه بدون مايحس عيونك فيها شي يخلي القلب يوقف شوي ويرجع يدق بسرعه كأنها عالم ثاني محد يطلع منه نفس عيونك فيها دفا وفيها خوف وفيها جمال يخليني كل ما اطالع فيكي احس اني شفت كل الحياه بعيونك شعرك مو شعر هذا ليل مرتب على كتافك وكل خصله فيه تحكي قصه جمال وساعتك حتى وهي ساكته طالعه عليكي كأنها معموله مخصوص ليدك كأن الوقت نفسه حب يكون قريب منك انتي لما تمشي كل شي حواليكي يصير اهدى وكل الناس تصير مجرد ضجيج جنب حضورك انتي الجمال يلي لو انوصف مليون مره ما يوصل نص يلي فيكي`
+    },
+    tr: {
+      welcome: "Hoş geldin Fatoom aşkımm 🎀",
+      nextBtn: "Şifreyi gir",
+      passwordHint: "Fatoom aşkım şifre ( الحوب )",
+      unlockBtn: "Zarfı aç",
+      envelopeTitle: "📮 Fatoom'un Aşk Zarfı",
+      playMusic: "Şarkıyı çal",
+      acceptBtn: "Mektubu kabul et",
+      passwordError: "❌ Şifre yanlış ❌ Doğrusu (الحوب)",
+      finalMessage: `Fatoom aşkım sen sadece tatlı bir kız değilsin sen hislerin tamamısın insan farkında olmadan içinde kaybolur gözlerinde kalbi bir an durduran sonra hızlıca attıran bir şey var sanki başka bir evren kimse ondan çıkamaz gözlerinde sıcaklık var korku var öyle bir güzellik var ki sana her baktığımda tüm hayatı gözlerinde görmüş gibi oluyorum saçın saç değil omuzlarına düşen bir gece her bir telinde güzellik hikayesi yazar saatin bile sessizken bile sanki sadece senin bileğin için yapılmış zaman bile sana yakın olmayı seviyor sen yürüdüğünde etrafındaki her şey daha sakinleşir ve tüm insanlar senin varlığının yanında sadece gürültü olur sen öyle bir güzelsin ki milyon kere anlatılsa içindeki yarısına bile ulaşılamaz`
+    }
+  };
+
+  let currentLang = 'ar';
+  let unlocked = false;
+  let audioElement = null;
+
+  // عناصر DOM
+  const welcomeDiv = document.getElementById('welcomeSection');
+  const passwordDiv = document.getElementById('passwordSection');
+  const envelopeDiv = document.getElementById('envelopeSection');
+  const goToPasswordBtn = document.getElementById('goToPasswordBtn');
+  const checkPasswordBtn = document.getElementById('checkPasswordBtn');
+  const passwordInput = document.getElementById('passwordInput');
+  const passwordErrorSpan = document.getElementById('passwordError');
+  const acceptLetterBtn = document.getElementById('acceptLetterBtn');
+  const finalContainer = document.getElementById('finalMessageContainer');
+  const finalMessageSpan = document.getElementById('finalMessageText');
+  const playMusicBtn = document.getElementById('playMusicBtn');
+  const audioContainer = document.getElementById('audioContainer');
+
+  function updateUI() {
+    const t = translations[currentLang];
+    document.getElementById('welcomeText').innerHTML = t.welcome;
+    document.getElementById('nextBtnText').innerHTML = t.nextBtn;
+    document.getElementById('passwordHintText').innerHTML = t.passwordHint;
+    document.getElementById('unlockBtnText').innerHTML = t.unlockBtn;
+    document.getElementById('envelopeTitle').innerHTML = t.envelopeTitle;
+    document.getElementById('playMusicText').innerHTML = t.playMusic;
+    document.getElementById('acceptBtnText').innerHTML = t.acceptBtn;
+    if (passwordErrorSpan.style.display !== 'none') passwordErrorSpan.innerHTML = t.passwordError;
+    if (finalContainer.style.display === 'block') finalMessageSpan.innerHTML = t.finalMessage;
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    updateUI();
+    document.querySelectorAll('.lang-badge').forEach(el => {
+      if (el.getAttribute('data-lang') === lang) el.classList.add('active');
+      else el.classList.remove('active');
+    });
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  }
+
+  function showSection(section) {
+    welcomeDiv.classList.add('hidden-step');
+    passwordDiv.classList.add('hidden-step');
+    envelopeDiv.classList.add('hidden-step');
+    if (section === 'welcome') welcomeDiv.classList.remove('hidden-step');
+    else if (section === 'password') passwordDiv.classList.remove('hidden-step');
+    else if (section === 'envelope') envelopeDiv.classList.remove('hidden-step');
+  }
+
+  function unlockEnvelope() {
+    if (unlocked) return;
+    unlocked = true;
+    showSection('envelope');
+    finalContainer.style.display = 'none';
+  }
+
+  function verifyPassword() {
+    if (passwordInput.value.trim() === "الحوب") {
+      passwordErrorSpan.style.display = 'none';
+      unlockEnvelope();
+    } else {
+      passwordErrorSpan.innerHTML = translations[currentLang].passwordError;
+      passwordErrorSpan.style.display = 'block';
+    }
+  }
+
+  // إنشاء مشغل الأغنية المحلية
+  function initLocalMusic() {
+    audioElement = document.createElement('audio');
+    audioElement.controls = true;
+    audioElement.preload = 'auto';
+    audioElement.style.width = '100%';
+    audioElement.style.borderRadius = '50px';
+    audioElement.style.backgroundColor = '#ffeef4';
+    // 🔴 تم تعديل اسم ملف الأغنية إلى yamen.mp3 كما طلبت
+    audioElement.src = 'yamen.mp3';
+    audioElement.id = 'localAudio';
+    audioContainer.appendChild(audioElement);
+    
+    playMusicBtn.addEventListener('click', () => {
+      if (audioElement) {
+        audioElement.play().catch(e => {
+          alert(currentLang === 'ar' ? "يرجى النقر مرة أخرى لتشغيل الأغنية" : "Lütfen tekrar tıklayın");
+        });
+      }
+    });
+  }
+
+  function showFinalMessage() {
+    if (finalContainer.style.display === 'block') return;
+    finalMessageSpan.innerHTML = translations[currentLang].finalMessage;
+    finalContainer.style.display = 'block';
+    finalContainer.classList.add('animate__animated', 'animate__fadeIn');
+  }
+
+  // الأحداث
+  goToPasswordBtn.addEventListener('click', () => {
+    showSection('password');
+    passwordInput.value = '';
+    passwordErrorSpan.style.display = 'none';
+  });
+  checkPasswordBtn.addEventListener('click', verifyPassword);
+  passwordInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') verifyPassword(); });
+  acceptLetterBtn.addEventListener('click', showFinalMessage);
+
+  // تبديل اللغة
+  document.querySelectorAll('.lang-badge').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const newLang = btn.getAttribute('data-lang');
+      if (newLang !== currentLang) setLanguage(newLang);
+      if (finalContainer.style.display === 'block') finalMessageSpan.innerHTML = translations[currentLang].finalMessage;
+    });
+  });
+
+  // بدء التشغيل
+  showSection('welcome');
+  setLanguage('ar');
+  initLocalMusic();
+</script>
+</body>
+</html>
